@@ -11,4 +11,4 @@ App per la scuola primaria, pensata per la festa di Natale.
 
 Non si salvano nomi. Le risposte restano nel browser del dispositivo su cui si usa l'app.
 
-Progettata da Emilia Sera — www.edugem.it · Licenza CC BY-NC-SA 4.0
+Licenza CC BY-NC-SA 4.0
