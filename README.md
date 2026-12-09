@@ -6,9 +6,15 @@ App per la scuola primaria, pensata per la festa di Natale.
 
 - **Scrivi**: quattro etichette colorate. Blu: a me o a un amico. Rosso: alla mia famiglia. Verde: alla mia scuola. Giallo: al mondo.
 - **Mescola!**: crea un biglietto con un dono per ogni colore e mostra il calcolo combinatorio (per esempio 44 × 44 × 44 × 44 = 3.748.096 biglietti). Con i lucchetti si bloccano i colori.
+- **Cartolina a doppia facciata**: da una parte la lettera, dall'altra il pacco regalo. Si gira sullo schermo e si scarica in tre modi: PDF A4 da stampare e piegare a metà, PDF economico (fondo bianco, pacco da colorare), immagine.
 - **Elenchi**: per colore (una categoria alla volta), per significato, dalla A alla Z.
 - **Cerca**: per parola o per significato (11 temi già pronti, senza intelligenza artificiale).
 
-Non si salvano nomi. Le risposte restano nel browser del dispositivo su cui si usa l'app.
+## Più computer
+Le risposte restano nel browser del computer su cui si usa l'app. Per riunirle, apri «Per l'insegnante» in fondo alla pagina:
+1. su ogni computer premi **Scarica le risposte**;
+2. sul computer principale premi **Carica le risposte** e scegli tutti i file insieme. I doppioni vengono scartati.
+
+Non si salvano nomi: solo le parole scritte dai bambini.
 
 Licenza CC BY-NC-SA 4.0
