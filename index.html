@@ -396,7 +396,7 @@ async function makeCard(eco){try{await Promise.all(['600 80px Fredoka','700 80px
   do{x.font='600 '+fs+'px '+FF;L=wrapT(x,t,tw);if(L.length*fs*1.1+48<=rowH-24||fs<=34)break;fs-=4}while(true);
   const lh=fs*1.1;let ty=cy-(L.length*lh+44)/2+fs*.85;x.fillStyle='#1b2440';
   L.forEach(l=>{x.fillText(l,tx,ty);ty+=lh});x.fillStyle='#56627f';x.font='800 32px '+NF;x.fillText(c.line,tx,ty-lh+fs*.25+38)});
- x.fillStyle='#56627f';x.font='700 40px '+NF;x.fillText('Da: ______________________',P,FH-P-12);
+ x.strokeStyle='#1b2440';x.lineWidth=4;x.beginPath();x.moveTo(P,FH-P-14);x.lineTo(P+620,FH-P-14);x.stroke();
  /* retro: il pacco regalo (a contorno, da colorare, nella versione economica) */
  const ox=FW,cx=ox+FW/2;
  if(!eco){const g=x.createRadialGradient(cx,FH*.12,40,cx,FH*.4,FH*.95);g.addColorStop(0,'#2a56a0');g.addColorStop(1,'#13284f');x.fillStyle=g;x.fillRect(ox,0,FW,FH);
