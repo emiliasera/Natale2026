@@ -127,16 +127,36 @@ main{padding-block:26px 40px}
 .eq .k.off{background:transparent;color:var(--mut);border:3px dashed var(--line)}
 .eq .tot{white-space:nowrap}
 .math p{margin:8px 0 0;color:var(--mut);font-weight:700}
+.flip{max-width:760px;margin:0 auto;perspective:1800px}
+.inner{display:grid;transition:transform .8s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.inner.on{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;width:100%}
+.back{transform:rotateY(180deg);border-radius:18px;background:radial-gradient(120% 80% at 50% 8%,#2a56a0,var(--night) 65%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px 18px;text-align:center;cursor:pointer}
+.back h2{font-size:clamp(28px,4vw,40px);font-weight:700;text-wrap:balance}
+.back svg{width:min(78%,330px);height:auto;display:block}
+.back .pt{background:#fff;color:#1b2440;border-radius:12px;padding:8px 20px;font-weight:800;font-size:18px}
+.acts .ghost svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.acts button:disabled{opacity:.55;cursor:wait}
 </style>
 <section id="v-mescola" data-view>
-  <div class="letter"><div class="paper" id="ticket">
-    <h2>Caro Babbo Natale,</h2>
-    <p class="sub">quest'anno sotto l'albero mi piacerebbe trovare…</p>
-    <div id="rows"></div>
+  <div class="flip"><div class="inner" id="inner">
+    <div class="face letter" id="front"><div class="paper" id="ticket">
+      <h2>Caro Babbo Natale,</h2>
+      <p class="sub">quest'anno sotto l'albero mi piacerebbe trovare…</p>
+      <div id="rows"></div>
+    </div></div>
+    <div class="face back" id="back" aria-hidden="true" title="Gira la cartolina">
+      <h2>Un regalo che non si può incartare</h2>
+      <div id="giftArt"></div>
+      <span class="pt">Per: ______________</span>
+    </div>
   </div></div>
   <div class="acts">
     <button class="big" id="mix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c1.6 0 2.8-1.6 3.9-3.6M14 9.6C15 8 16 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Mescola!</button>
-    <button class="ghost" id="copyT">Copia il biglietto</button>
+    <button class="ghost" id="flipB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Gira la cartolina</button>
+    <button class="ghost" id="dlPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica PDF da stampare</button>
+    <button class="ghost" id="dlPng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 8"/></svg>Scarica immagine</button>
+    <button class="ghost" id="copyT">Copia il testo</button>
   </div>
   <div class="math" aria-live="polite"><div class="eq" id="eq"></div><p id="eqp"></p></div>
 </section>
@@ -238,12 +258,7 @@ main{padding-block:26px 40px}
 </main>
 <div class="toast hide" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Annulla</button></div>
 
-<script type="application/json" id="dati" data-own>{"rev":1,"del":[],"items":[
-{"id":"e1","c":"b","t":"un amico che mi ascolta","ex":1},{"id":"e2","c":"b","t":"più coraggio","ex":1},{"id":"e3","c":"b","t":"fare pace con mio fratello","ex":1},{"id":"e4","c":"b","t":"tempo per giocare","ex":1},{"id":"e5","c":"b","t":"un abbraccio","ex":1},
-{"id":"e6","c":"r","t":"più tempo insieme","ex":1},{"id":"e7","c":"r","t":"una cena tutti insieme","ex":1},{"id":"e8","c":"r","t":"che nessuno litighi","ex":1},{"id":"e9","c":"r","t":"tanti sorrisi","ex":1},{"id":"e10","c":"r","t":"la salute per i nonni","ex":1},
-{"id":"e11","c":"v","t":"imparare cose nuove","ex":1},{"id":"e12","c":"v","t":"una classe gentile","ex":1},{"id":"e13","c":"v","t":"più rispetto","ex":1},{"id":"e14","c":"v","t":"giocare tutti insieme in cortile","ex":1},{"id":"e15","c":"v","t":"amicizia","ex":1},
-{"id":"e16","c":"g","t":"la pace","ex":1},{"id":"e17","c":"g","t":"un pianeta pulito","ex":1},{"id":"e18","c":"g","t":"niente più fame","ex":1},{"id":"e19","c":"g","t":"una casa per tutti","ex":1},{"id":"e20","c":"g","t":"rispetto per gli animali","ex":1}
-]}</script>
+<script type="application/json" id="dati" data-own>{"rev": 9, "del": ["mxa9ks1gv1w9", "mxa9ks1g93xb", "mxa9ks1gj5i3", "mxa9ks1gt0t2"], "items": [{"id": "e1", "c": "b", "t": "un amico che mi ascolta", "ex": 1}, {"id": "e2", "c": "b", "t": "più coraggio", "ex": 1}, {"id": "e3", "c": "b", "t": "fare pace con mio fratello", "ex": 1}, {"id": "e4", "c": "b", "t": "tempo per giocare", "ex": 1}, {"id": "e5", "c": "b", "t": "un abbraccio", "ex": 1}, {"id": "e6", "c": "r", "t": "più tempo insieme", "ex": 1}, {"id": "e7", "c": "r", "t": "una cena tutti insieme", "ex": 1}, {"id": "e8", "c": "r", "t": "che nessuno litighi", "ex": 1}, {"id": "e9", "c": "r", "t": "tanti sorrisi", "ex": 1}, {"id": "e10", "c": "r", "t": "la salute per i nonni", "ex": 1}, {"id": "e11", "c": "v", "t": "imparare cose nuove", "ex": 1}, {"id": "e12", "c": "v", "t": "una classe gentile", "ex": 1}, {"id": "e13", "c": "v", "t": "più rispetto", "ex": 1}, {"id": "e14", "c": "v", "t": "giocare tutti insieme in cortile", "ex": 1}, {"id": "e15", "c": "v", "t": "amicizia", "ex": 1}, {"id": "e16", "c": "g", "t": "la pace", "ex": 1}, {"id": "e17", "c": "g", "t": "un pianeta pulito", "ex": 1}, {"id": "e18", "c": "g", "t": "niente più fame", "ex": 1}, {"id": "e19", "c": "g", "t": "una casa per tutti", "ex": 1}, {"id": "e20", "c": "g", "t": "rispetto per gli animali", "ex": 1}, {"id": "mxa826ykl3d3", "c": "b", "t": "Pace"}, {"id": "mxa826ykqa3i", "c": "r", "t": "Amore"}, {"id": "mxa826yk8ejg", "c": "v", "t": "gioia"}, {"id": "mxa826yk8iv2", "c": "g", "t": "calcio"}, {"id": "mxcdl6aq7g5o", "c": "b", "t": "Gioia"}, {"id": "mxcdl6aqqjof", "c": "r", "t": "Felicità"}, {"id": "mxcdl6aq1wmk", "c": "v", "t": "Casa"}, {"id": "mxcdl6aq2n3x", "c": "g", "t": "Mare"}, {"id": "mxg77trqycj8", "c": "b", "t": "pace"}, {"id": "mxg77trr7kpu", "c": "r", "t": "amore"}, {"id": "mxg77trr7iyf", "c": "v", "t": "gioia"}, {"id": "mxg77trrvspw", "c": "g", "t": "felicità"}]}</script>
 <script data-own>
 {
 const SRC=document.documentElement.outerHTML;
@@ -290,12 +305,15 @@ status('I doni sono salvati su questo dispositivo.');
 function save(){state.rev++;try{localStorage.setItem('caroBabbo',JSON.stringify(state))}catch(e){}
  clearTimeout(pubT);pubT=setTimeout(pub,1500);render()}
 async function pub(){if(!AN||ro)return;try{
- const d=new DOMParser().parseFromString(SRC,'text/html');
- d.querySelectorAll('script:not([data-own])').forEach(s=>s.remove());d.documentElement.removeAttribute('data-theme');
+ const d=new DOMParser().parseFromString(SRC,'text/html'),R=d.documentElement;
+ [...R.attributes].forEach(a=>{if(a.name!=='lang')R.removeAttribute(a.name)});[...d.body.attributes].forEach(a=>d.body.removeAttribute(a.name));
+ [...d.head.children].forEach(e=>{if(!/^(META|TITLE|LINK|STYLE)$/.test(e.tagName)||e.id)e.remove()});
+ [...d.body.children].forEach(e=>{if(!(/^(STYLE|HEADER|NAV|MAIN)$/.test(e.tagName)||e.id==='toast'||(e.tagName==='SCRIPT'&&e.hasAttribute('data-own'))))e.remove()});
+ d.querySelectorAll('[id^=hc_],script:not([data-own])').forEach(e=>e.remove());d.querySelectorAll('[hc],[hcx]').forEach(e=>{e.removeAttribute('hc');e.removeAttribute('hcx')});
  d.getElementById('dati').textContent=JSON.stringify(state).replace(/</g,'\\u003c');
  status('Salvo per tutti…');await AN.publish('<!DOCTYPE html>\n'+d.documentElement.outerHTML)}
  catch(e){if(e&&(e.code==='not_granted'||e.code==='not_writer')){ro=true;status('Questa pagina si può solo guardare: i nuovi doni restano su questo dispositivo.')}else if(!e||e.code!=='conflict')status('Non sono riuscita a salvare per tutti: i doni restano su questo dispositivo.')}}
-let tries=0;function hook(){try{if(window.claude&&claude.use)claude.use('artifact').then(a=>{if(!a)return;AN=a;status('I doni si salvano per tutti quelli che aprono la pagina.');if(needPub)pub()}).catch(()=>{});else if(++tries<8)setTimeout(hook,600)}catch(e){}}
+let tries=0,DL=null;function hook(){try{if(window.claude&&claude.use){claude.use('downloads').then(d=>{if(d)DL=d}).catch(()=>{});claude.use('artifact').then(a=>{if(!a)return;AN=a;status('I doni si salvano per tutti quelli che aprono la pagina.');if(needPub)pub()}).catch(()=>{})}else if(++tries<8)setTimeout(hook,600)}catch(e){}}
 setTimeout(hook,0);
 
 const byC=k=>state.items.filter(i=>i.c===k);
@@ -328,11 +346,71 @@ function drawMath(){const ns=CAT.map(c=>byC(c.k).length),miss=CAT.filter((c,i)=>
 function rnd(k){const a=byC(k);return a.length?a[Math.floor(Math.random()*a.length)]:null}
 function valid(){CAT.forEach(c=>{if(pick[c.k]&&!state.items.includes(pick[c.k]))pick[c.k]=null})}
 let spinning=false;
-$('#mix').onclick=()=>{if(spinning)return;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let f=reduce?0:9;spinning=true;
+$('#mix').onclick=()=>{if(spinning)return;if($('#inner').classList.contains('on'))flipT();const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let f=reduce?0:9;spinning=true;
  const step=()=>{CAT.forEach(c=>{if(!lock[c.k]||!pick[c.k])pick[c.k]=rnd(c.k)});drawRows();$('#ticket').classList.toggle('spin',f>0);
   if(f-->0)setTimeout(step,70);else{spinning=false;drawMath()}};step()};
 $('#copyT').onclick=()=>{const t='Caro Babbo Natale,\nquest\'anno sotto l\'albero mi piacerebbe trovare:\n'+CAT.map(c=>'- '+(pick[c.k]?pick[c.k].t:'…')+' ('+c.line+')').join('\n');copy(t,'Biglietto copiato!')};
 function copy(t,m){try{navigator.clipboard.writeText(t).then(()=>toast(m,false),()=>toast('Non riesco a copiare da qui',false))}catch(e){toast('Non riesco a copiare da qui',false)}}
+
+/* ---- Cartolina a doppia facciata ---- */
+const COLS=['#2c6ee0','#e0393e','#1e9a52','#f2b400'];
+const spk=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-14 3.5-3.5 14 0 3.5 3.5 0 14-3.5 3.5-14 0-3.5-3.5Z" fill="${c}"/>`;
+const GIFT='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="gry" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="gbx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22ad5e"/><stop offset=".6" stop-color="#1e9a52"/><stop offset="1" stop-color="#157a40"/></linearGradient></defs>'
+ +'<path d="M112 246 30 10h340l-82 236Z" fill="url(#gry)" opacity=".45"/><path d="M146 246 112 30h176l-34 216Z" fill="url(#gry)" opacity=".7"/>'
+ +spk(118,92,1.3,COLS[0])+spk(292,70,1.5,COLS[1])+spk(204,36,1.1,COLS[3])+spk(252,156,1,COLS[2])+spk(150,170,.9,COLS[3])+spk(330,150,.8,COLS[0])+spk(70,150,.8,COLS[1])
+ +'<ellipse cx="200" cy="380" rx="150" ry="14" fill="#000" opacity=".25"/>'
+ +'<rect x="88" y="236" width="224" height="140" rx="10" fill="url(#gbx)"/><rect x="88" y="236" width="224" height="16" fill="#0e1b38" opacity=".55"/>'
+ +'<rect x="186" y="236" width="28" height="140" fill="#f2b400"/><rect x="88" y="290" width="224" height="24" fill="#f2b400"/>'
+ +'<g transform="rotate(-20 84 232)"><rect x="74" y="200" width="244" height="36" rx="8" fill="#e0393e"/><rect x="74" y="226" width="244" height="10" fill="#000" opacity=".15"/><rect x="182" y="200" width="28" height="36" fill="#f2b400"/>'
+ +'<path d="M196 200c-30-34-70-26-56-6 10 14 40 10 56 6Zm0 0c30-34 70-26 56-6-10 14-40 10-56 6Z" fill="#f2b400" stroke="#d99f00" stroke-width="3"/><circle cx="196" cy="200" r="9" fill="#d99f00"/></g>'
+ +'<path d="M104 252v108" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/></svg>';
+$('#giftArt').innerHTML=GIFT;
+function flipT(){const on=$('#inner').classList.toggle('on');$('#back').setAttribute('aria-hidden',String(!on));$('#front').setAttribute('aria-hidden',String(on))}
+$('#flipB').onclick=flipT;$('#back').onclick=flipT;
+const loadImg=svg=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+function wrapT(x,t,w){const L=[];let l='';for(const p of String(t).split(/\s+/)){const s=l?l+' '+p:p;if(x.measureText(s).width>w&&l){L.push(l);l=p}else l=s}if(l)L.push(l);return L}
+const FW=1165,FH=1654,FF='Fredoka, Nunito, Arial, sans-serif',NF='Nunito, Arial, sans-serif';
+async function makeCard(){try{await Promise.all(['600 80px Fredoka','700 80px Fredoka','800 30px Nunito','700 30px Nunito'].map(f=>document.fonts.load(f)))}catch(e){}
+ const cv=document.createElement('canvas');cv.width=FW*2;cv.height=FH;const x=cv.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,FW*2,FH);
+ /* fronte: la lettera con il bordo di posta aerea */
+ const B=50;x.save();x.beginPath();x.rect(0,0,FW,FH);x.rect(B,B,FW-2*B,FH-2*B);x.clip('evenodd');
+ for(let i=0,k=0;i<FW+FH;i+=110,k++){x.fillStyle=COLS[k%4];x.beginPath();x.moveTo(i,0);x.lineTo(i+70,0);x.lineTo(i+70-FH,FH);x.lineTo(i-FH,FH);x.fill()}
+ x.restore();
+ const P=B+64,W=FW-2*P;let y=P+76;x.textBaseline='alphabetic';
+ x.fillStyle='#1b2440';x.font='600 84px '+FF;x.fillText('Caro Babbo Natale,',P,y);y+=64;
+ x.fillStyle='#56627f';x.font='700 40px '+NF;for(const l of wrapT(x,"quest'anno sotto l'albero mi piacerebbe trovare…",W)){x.fillText(l,P,y);y+=52}
+ y+=14;const icons=await Promise.all(CAT.map(c=>loadImg(IC[c.k].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ').replace(/currentColor/g,c.k==='g'?'#3a2a00':'#fff'))));
+ const bottom=FH-P-96,rowH=(bottom-y)/4;
+ CAT.forEach((c,i)=>{const top=y+i*rowH,cy=top+rowH/2,r=60;
+  x.strokeStyle='#cfd8ea';x.lineWidth=4;x.setLineDash([16,12]);x.beginPath();x.moveTo(P,top);x.lineTo(FW-P,top);x.stroke();x.setLineDash([]);
+  x.fillStyle=COLS[i];x.beginPath();x.arc(P+r,cy,r,0,Math.PI*2);x.fill();x.drawImage(icons[i],P+r-36,cy-36,72,72);
+  const tx=P+2*r+36,tw=FW-P-tx,t=pick[c.k]?pick[c.k].t:'…';let fs=66,L;
+  do{x.font='600 '+fs+'px '+FF;L=wrapT(x,t,tw);if(L.length*fs*1.1+48<=rowH-24||fs<=34)break;fs-=4}while(true);
+  const lh=fs*1.1;let ty=cy-(L.length*lh+44)/2+fs*.85;x.fillStyle='#1b2440';
+  L.forEach(l=>{x.fillText(l,tx,ty);ty+=lh});x.fillStyle='#56627f';x.font='800 32px '+NF;x.fillText(c.line,tx,ty-lh+fs*.25+38)});
+ x.fillStyle='#56627f';x.font='700 40px '+NF;x.fillText('Da: ______________________',P,FH-P-12);
+ /* retro: il pacco regalo */
+ const ox=FW,g=x.createRadialGradient(ox+FW/2,FH*.12,40,ox+FW/2,FH*.4,FH*.95);g.addColorStop(0,'#2a56a0');g.addColorStop(1,'#13284f');x.fillStyle=g;x.fillRect(ox,0,FW,FH);
+ x.fillStyle='#fff';for(let i=0;i<80;i++){x.globalAlpha=.35+(i%5)*.1;x.beginPath();x.arc(ox+(i*397+53)%FW,(i*631+29)%FH,3+(i%4)*1.5,0,Math.PI*2);x.fill()}x.globalAlpha=1;
+ x.textAlign='center';x.font='700 100px '+FF;['Un regalo','che non si può','incartare'].forEach((l,i)=>x.fillText(l,ox+FW/2,250+i*112));
+ x.drawImage(await loadImg(GIFT),ox+(FW-920)/2,540,920,920);
+ x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(ox+FW/2-380,FH-230,760,124,24):x.rect(ox+FW/2-380,FH-230,760,124);x.fill();
+ x.fillStyle='#1b2440';x.font='800 48px '+NF;x.fillText('Per: ________________',ox+FW/2,FH-152);x.textAlign='start';
+ /* linea di piegatura */
+ x.strokeStyle='#9aa6bf';x.lineWidth=3;x.setLineDash([18,14]);x.beginPath();x.moveTo(FW,0);x.lineTo(FW,FH);x.stroke();x.setLineDash([]);
+ return cv}
+async function saveFile(name,blob){if(DL){try{await DL.save({filename:name,data:blob});toast('Cartolina scaricata!',false)}catch(e){if(!e||e.code!=='declined')toast('Non riesco a scaricare da qui',false)}return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+let jsp=null;const loadPdf=()=>jsp||(jsp=new Promise((ok,ko)=>{if(window.jspdf)return ok(window.jspdf);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>ok(window.jspdf);s.onerror=()=>{jsp=null;ko()};document.head.appendChild(s)}));
+async function dl(kind,btn){if(CAT.some(c=>!pick[c.k])){toast('Prima premi Mescola!',false);return}
+ const lab=btn.lastChild.textContent;$$('.acts button').forEach(b=>b.disabled=true);btn.lastChild.textContent='Preparo…';
+ try{const cv=await makeCard();
+  if(kind==='png'){const b=await new Promise(r=>cv.toBlob(r,'image/png'));await saveFile('cartolina-babbo-natale.png',b)}
+  else{const lib=await loadPdf(),doc=new lib.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,297,210);await saveFile('cartolina-babbo-natale.pdf',doc.output('blob'))}}
+ catch(e){toast('Qualcosa non va: riprova',false)}
+ btn.lastChild.textContent=lab;$$('.acts button').forEach(b=>b.disabled=false)}
+$('#dlPdf').onclick=e=>dl('pdf',e.currentTarget);$('#dlPng').onclick=e=>dl('png',e.currentTarget);
 
 /* ---- Elenchi ---- */
 let edit=false;
