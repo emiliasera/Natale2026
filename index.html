@@ -248,9 +248,13 @@ main{padding-block:26px 40px}
       <div class="btns">
         <button class="ghost" id="edit" aria-pressed="false">Modifica gli elenchi</button>
         <button class="ghost" id="noEx">Togli gli esempi</button>
+        <button class="ghost" id="saveAns">Scarica le risposte</button>
+        <button class="ghost" id="loadAns">Carica le risposte</button>
+        <input type="file" id="ansFile" accept=".json,.txt,application/json,text/plain" multiple hidden>
         <button class="ghost" id="copyAll">Copia tutte le risposte</button>
         <button class="warn" id="wipe">Svuota tutto</button>
       </div>
+      <p>Più computer: su ognuno «Scarica le risposte», poi sul computer principale «Carica le risposte» (anche più file insieme).</p>
       <p>Nessun nome: si salvano solo le parole scritte.</p>
       <p id="status"></p>
     </div>
@@ -466,6 +470,21 @@ $('#bulkAdd').onclick=()=>{const k=$('#bulkc').value,l=$('#bulk').value.split('\
  last=l.map(t=>{const it={id:uid(),c:k,t:t.slice(0,70)};state.items.push(it);return it.id});$('#bulk').value='';save();toast(l.length+' doni aggiunti',true)};
 $('#edit').onclick=()=>{edit=!edit;$('#edit').setAttribute('aria-pressed',edit);$('#edit').textContent=edit?'Fine modifica':'Modifica gli elenchi';render();if(edit)show('elenchi')};
 $('#noEx').onclick=()=>{const ids=state.items.filter(i=>i.ex).map(i=>i.id);if(!ids.length)return;state.items=state.items.filter(i=>!i.ex);state.del.push(...ids);last=[];save();toast('Esempi tolti',false)};
+$('#saveAns').onclick=()=>{const n=new Date(),p=v=>String(v).padStart(2,'0'),own=state.items.filter(i=>!i.ex);
+ if(!own.length){toast('Non ci sono ancora risposte da scaricare',false);return}
+ saveFile(`risposte-babbo-natale-${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}-${p(n.getHours())}${p(n.getMinutes())}.json`,new Blob([JSON.stringify({app:'caro-babbo-natale',v:1,items:own.map(({id,c,t})=>({id,c,t}))},null,1)],{type:'application/json'}))};
+$('#loadAns').onclick=()=>$('#ansFile').click();
+function parseAns(txt){try{const d=JSON.parse(txt),a=Array.isArray(d)?d:d.items;if(Array.isArray(a))return a}catch(e){}
+ const out=[];let k=null;txt.split(/\r?\n/).forEach(l=>{const s=l.trim();if(!s)return;const h=CAT.find(c=>fold(c.name)===fold(s.replace(/:$/,'')));if(h){k=h.k;return}if(k)out.push({c:k,t:s.replace(/^[-•*\d.)\s]+/,'')})});return out}
+$('#ansFile').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(!files.length)return;
+ const ids=new Set(state.items.map(i=>i.id)),del=new Set(state.del);let add=0,dup=0,bad=0;
+ for(const f of files){let txt='';try{txt=await f.text()}catch(err){bad++;continue}const a=parseAns(txt);if(!a.length){bad++;continue}
+  for(const r of a){const c=String(r&&r.c||''),t=String(r&&r.t||'').trim().replace(/\s+/g,' ').slice(0,70);if(!CAT.some(x=>x.k===c)||!t){continue}
+   const id=r.id&&typeof r.id==='string'&&r.id.length<40?r.id:uid();
+   if(ids.has(id)||del.has(id)){dup++;continue}
+   state.items.push({id,c,t});ids.add(id);add++}}
+ if(add)save();
+ toast((add?`Aggiunte ${add} risposte`:'Nessuna risposta nuova')+(dup?` · ${dup} già presenti`:'')+(bad?` · ${bad} file non letti`:''),false)};
 $('#copyAll').onclick=()=>copy(CAT.map(c=>c.name.toUpperCase()+'\n'+byC(c.k).map(i=>'- '+i.t).join('\n')).join('\n\n'),'Risposte copiate!');
 let wipeArm=false,wT;$('#wipe').onclick=()=>{if(!wipeArm){wipeArm=true;$('#wipe').textContent='Sicura? Tocca di nuovo';wT=setTimeout(()=>{wipeArm=false;$('#wipe').textContent='Svuota tutto'},4000);return}
  clearTimeout(wT);wipeArm=false;$('#wipe').textContent='Svuota tutto';state.del.push(...state.items.map(i=>i.id));state.items=[];save();toast('Elenchi svuotati',false)};
