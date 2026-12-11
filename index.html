@@ -137,7 +137,7 @@ main{padding-block:26px 40px}
 .back{transform:rotateY(180deg);border-radius:18px;background:radial-gradient(120% 80% at 50% 8%,#2a56a0,var(--night) 65%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px 18px;text-align:center;cursor:pointer}
 .back h2{font-size:clamp(28px,4vw,40px);font-weight:700;text-wrap:balance}
 #giftArt{width:100%}.back svg{width:min(100%,560px);height:auto;display:block;margin:0 auto}
-.back .logo{display:block;background:#fff;border-radius:12px;padding:8px 12px;width:min(92%,440px);height:auto;margin-top:6px}
+.back{justify-content:space-between!important;align-items:stretch!important;padding:18px!important}.back .logo{display:block;align-self:flex-start;background:#fff;border-radius:10px;padding:6px 8px;width:min(52%,260px);height:auto}
 .acts .ghost svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 .acts button:disabled{opacity:.55;cursor:wait}
 </style>
@@ -149,9 +149,8 @@ main{padding-block:26px 40px}
       <div id="rows"></div>
     </div></div>
     <div class="face back" id="back" aria-hidden="true" title="Gira la cartolina">
-      <h2>Un regalo che non si può incartare</h2>
-      <div id="giftArt"></div>
       <img class="logo" id="logoImg" alt="Scuola Futura, PNRR Istruzione, finanziato dall'Unione europea NextGenerationEU, Ministero dell'Istruzione e del Merito">
+      <div id="giftArt"></div>
     </div>
   </div></div>
   <div class="acts">
@@ -412,11 +411,10 @@ async function makeCard(eco){try{await Promise.all(['600 80px Fredoka','700 80px
  const ox=FW,cx=ox+FW/2;
  if(!eco){const g=x.createRadialGradient(cx,FH*.12,40,cx,FH*.4,FH*.95);g.addColorStop(0,'#2a56a0');g.addColorStop(1,'#13284f');x.fillStyle=g;x.fillRect(ox,0,FW,FH);
   x.fillStyle='#fff';for(let i=0;i<80;i++){x.globalAlpha=.35+(i%5)*.1;x.beginPath();x.arc(ox+(i*397+53)%FW,(i*631+29)%FH,3+(i%4)*1.5,0,Math.PI*2);x.fill()}x.globalAlpha=1}
- x.textAlign='center';x.fillStyle=eco?'#1b2440':'#fff';x.font='700 100px '+FF;['Un regalo','che non si può','incartare'].forEach((l,i)=>x.fillText(l,cx,250+i*112));x.textAlign='start';
- const sc=await loadImg(sceneSVG()),sw=1120,sh=sw*250/560;x.drawImage(sc,ox+(FW-sw)/2,580,sw,sh);
- const lg=await loadImg2(LOGO),lw=940,lh=lw*lg.height/lg.width,ly=FH-lh-150;
- if(!eco){x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(cx-lw/2-30,ly-26,lw+60,lh+52,26):x.rect(cx-lw/2-30,ly-26,lw+60,lh+52);x.fill()}
- x.drawImage(lg,cx-lw/2,ly,lw,lh);
+ const sc=await loadImg(sceneSVG()),sw=1120,sh=sw*250/560;x.drawImage(sc,ox+(FW-sw)/2,FH-sh-70,sw,sh);
+ const lg=await loadImg2(LOGO),lw=520,lh=lw*lg.height/lg.width,ly=90,lx=ox+90;
+ if(!eco){x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(lx-20,ly-16,lw+40,lh+32,18):x.rect(lx-20,ly-16,lw+40,lh+32);x.fill()}
+ x.drawImage(lg,lx,ly,lw,lh);
  /* linea di piegatura */
  x.strokeStyle='#9aa6bf';x.lineWidth=3;x.setLineDash([18,14]);x.beginPath();x.moveTo(FW,0);x.lineTo(FW,FH);x.stroke();x.setLineDash([]);
  return cv}
