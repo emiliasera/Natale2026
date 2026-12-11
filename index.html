@@ -129,7 +129,7 @@ main{padding-block:26px 40px}
 .eq .k.yel{color:var(--gi)}
 .eq .k.off{background:transparent;color:var(--mut);border:3px dashed var(--line)}
 .eq .tot{white-space:nowrap}
-.math p{margin:8px 0 0;color:var(--mut);font-weight:700}
+.math p{margin:10px auto 0;max-width:62ch;color:var(--mut);font-weight:700;line-height:1.45;text-wrap:balance}
 .flip{max-width:760px;margin:0 auto;perspective:1800px}
 .inner{display:grid;transition:transform .8s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
 .inner.on{transform:rotateY(180deg)}
@@ -157,7 +157,6 @@ main{padding-block:26px 40px}
     <button class="big" id="mix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c1.6 0 2.8-1.6 3.9-3.6M14 9.6C15 8 16 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Mescola!</button>
     <button class="ghost" id="flipB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Gira la cartolina</button>
     <button class="ghost" id="dlPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica PDF da stampare</button>
-    <button class="ghost" id="dlEco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>PDF economico</button>
     <button class="ghost" id="dlPng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 8"/></svg>Scarica immagine</button>
     <button class="ghost" id="copyT">Copia il testo</button>
   </div>
@@ -349,7 +348,7 @@ function drawMath(){const ns=CAT.map(c=>byC(c.k).length),miss=CAT.filter((c,i)=>
  $('#eq').innerHTML=CAT.map((c,i)=>`<span class="k${c.k==='g'?' yel':''}${lock[c.k]?' off':''}" style="--c:${c.col}">${lock[c.k]?1:ns[i]}</span>`).join('<span>×</span>')+`<span>=</span><span class="tot">${fmt(tot)}</span>`;
  if(miss.length){$('#eqp').textContent='Manca ancora un dono '+miss.map(c=>c.line).join(', ')+'.';return}
  const all=ns.reduce((a,b)=>a*b,1);let idx=0;CAT.forEach((c,i)=>{const p=pick[c.k];idx=idx*ns[i]+(p?Math.max(0,byC(c.k).indexOf(p)):0)});
- $('#eqp').textContent=(Object.values(lock).some(Boolean)?'biglietti diversi con i colori sbloccati · ':'biglietti diversi · ')+'questo è il n. '+fmt(idx+1)+' di '+fmt(all)}
+ $('#eqp').textContent='Letterina natalizia "combinatoria" e collaborativa, creata con i bambini e le bambine della primaria, nel laboratorio di ScuolaFuturaMIM 2026: questa è la versione n. '+fmt(idx+1)+' su '+fmt(all)+' letterine possibili!'}
 function rnd(k){const a=byC(k);return a.length?a[Math.floor(Math.random()*a.length)]:null}
 function valid(){CAT.forEach(c=>{if(pick[c.k]&&!state.items.includes(pick[c.k]))pick[c.k]=null})}
 let spinning=false;
@@ -428,7 +427,7 @@ async function dl(kind,btn){if(CAT.some(c=>!pick[c.k])){toast('Prima premi Mesco
   else{const lib=await loadPdf(),doc=new lib.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,297,210);await saveFile(eco?'cartolina-babbo-natale-economica.pdf':'cartolina-babbo-natale.pdf',doc.output('blob'))}}
  catch(e){toast('Qualcosa non va: riprova',false)}
  btn.lastChild.textContent=lab;$$('.acts button').forEach(b=>b.disabled=false)}
-$('#dlPdf').onclick=e=>dl('pdf',e.currentTarget);$('#dlEco').onclick=e=>dl('eco',e.currentTarget);$('#dlPng').onclick=e=>dl('png',e.currentTarget);
+$('#dlPdf').onclick=e=>dl('pdf',e.currentTarget);$('#dlPng').onclick=e=>dl('png',e.currentTarget);
 
 /* ---- Elenchi ---- */
 let edit=false;
