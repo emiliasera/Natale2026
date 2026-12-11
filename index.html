@@ -272,16 +272,16 @@ const SRC=document.documentElement.outerHTML;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IC={
- b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.5-4 3-6 5.5-6s5 2 5.5 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.5c2.6-.4 4.6 1.4 5 5"/></svg>',
- r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 17.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6Z" fill="currentColor"/></svg>',
+ b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.6"/><path d="M5 20.5c.6-4.6 3.6-7 7-7s6.4 2.4 7 7"/></svg>',
+ r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.5-4 3-6 5.5-6s5 2 5.5 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.5c2.6-.4 4.6 1.4 5 5"/></svg>',
  v:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 6c3-1.5 6-1.5 9 .5 3-2 6-2 9-.5v13c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5Z"/><path d="M12 6.5v13"/></svg>',
  g:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>'};
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const CAT=[
- {k:'b',col:'var(--b)',name:'A me o a un amico',ph:'per me o per un amico',line:'per me o per chi mi è vicino'},
- {k:'r',col:'var(--r)',name:'Alla mia famiglia',ph:'per la mia famiglia',line:'per la mia famiglia'},
- {k:'v',col:'var(--v)',name:'Alla mia scuola',ph:'per la mia scuola',line:'per la mia scuola'},
- {k:'g',col:'var(--g)',name:'Al mondo',ph:'per il mondo',line:'per il mondo'}];
+ {k:'b',col:'var(--b)',name:'Per me',ph:'per me',line:'per me',old:'A me o a un amico'},
+ {k:'r',col:'var(--r)',name:'Per gli amici/famiglia',ph:'per gli amici/famiglia',line:'per gli amici/famiglia',old:'Alla mia famiglia'},
+ {k:'v',col:'var(--v)',name:'Per la mia scuola',ph:'per la mia scuola',line:'per la mia scuola',old:'Alla mia scuola'},
+ {k:'g',col:'var(--g)',name:'Per il mondo',ph:'per il mondo',line:'per il mondo',old:'Al mondo'}];
 const FAM=[
  ['Amore e affetto',['amor','affett','abbracc','bacio','baci','coccol','cuor','voglio bene','carezz','tenerezz','bene']],
  ['Amicizia',['amic','compagn','alleat']],
@@ -481,7 +481,7 @@ $('#saveAns').onclick=()=>{const n=new Date(),p=v=>String(v).padStart(2,'0'),own
  saveFile(`risposte-babbo-natale-${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}-${p(n.getHours())}${p(n.getMinutes())}.json`,new Blob([JSON.stringify({app:'caro-babbo-natale',v:1,items:own.map(({id,c,t})=>({id,c,t}))},null,1)],{type:'application/json'}))};
 $('#loadAns').onclick=()=>$('#ansFile').click();
 function parseAns(txt){try{const d=JSON.parse(txt),a=Array.isArray(d)?d:d.items;if(Array.isArray(a))return a}catch(e){}
- const out=[];let k=null;txt.split(/\r?\n/).forEach(l=>{const s=l.trim();if(!s)return;const h=CAT.find(c=>fold(c.name)===fold(s.replace(/:$/,'')));if(h){k=h.k;return}if(k)out.push({c:k,t:s.replace(/^[-•*\d.)\s]+/,'')})});return out}
+ const out=[];let k=null;txt.split(/\r?\n/).forEach(l=>{const s=l.trim();if(!s)return;const hh=fold(s.replace(/:$/,'')),h=CAT.find(c=>fold(c.name)===hh||fold(c.old)===hh);if(h){k=h.k;return}if(k)out.push({c:k,t:s.replace(/^[-•*\d.)\s]+/,'')})});return out}
 $('#ansFile').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(!files.length)return;
  const ids=new Set(state.items.map(i=>i.id)),del=new Set(state.del);let add=0,dup=0,bad=0;
  for(const f of files){let txt='';try{txt=await f.text()}catch(err){bad++;continue}const a=parseAns(txt);if(!a.length){bad++;continue}
