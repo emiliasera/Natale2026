@@ -384,15 +384,12 @@ function deco(W,H,seed){let a=seed||7;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t
  for(let i=0;i<n;i++){const x=rnd()*W,y=H*.08+rnd()*H*.88,r=(5+rnd()*13)*s,t=rnd();
   o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*2.6).toFixed(1)}" fill="url(#dgw)" opacity=".55"/>`;
   o+=t<.45?star5(x,y,r,t<.2?'#ffe27a':'#fff',rnd()):spk(x,y,r*1.15,t<.7?'#fff':'#ffe9a8')}
- /* ghirlande di lucine */
- [[H*.03,H*.2,13],[H*.15,H*.36,11]].forEach(([y0,ym,nb],gi)=>{const sag=ym-y0,P=(t)=>({x:W*t,y:(1-t)*(1-t)*y0+2*(1-t)*t*(y0+sag*2)+t*t*y0});
-  let d=`M0 ${y0.toFixed(1)}Q${(W/2).toFixed(1)} ${(y0+sag*2).toFixed(1)} ${W.toFixed(1)} ${y0.toFixed(1)}`;
-  o+=`<path d="${d}" fill="none" stroke="#0b1530" stroke-width="${(5*s).toFixed(1)}" stroke-linecap="round" opacity=".9"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="${(1.6*s).toFixed(1)}"/>`;
-  for(let k=1;k<=nb;k++){const t=k/(nb+1),p=P(t),ci=(k+gi*2)%C.length,br=14*s,ang=((t-.5)*-38).toFixed(1);
-   o+=`<circle cx="${p.x.toFixed(1)}" cy="${(p.y+br*1.6).toFixed(1)}" r="${(br*3.4).toFixed(1)}" fill="url(#dg${ci})"/>`;
-   o+=`<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang})"><rect x="${(-br*.45).toFixed(1)}" y="0" width="${(br*.9).toFixed(1)}" height="${(br*.75).toFixed(1)}" rx="${(br*.15).toFixed(1)}" fill="#3a4466"/><ellipse cx="0" cy="${(br*1.75).toFixed(1)}" rx="${(br*.72).toFixed(1)}" ry="${br.toFixed(1)}" fill="${C[ci]}"/><ellipse cx="${(-br*.22).toFixed(1)}" cy="${(br*1.4).toFixed(1)}" rx="${(br*.18).toFixed(1)}" ry="${(br*.35).toFixed(1)}" fill="#fff" opacity=".7"/></g>`}});
+ /* lucine sparse: piccoli punti di luce con alone */
+ const nl=Math.round(60*W*H/(1165*1000));
+ for(let i=0;i<nl;i++){const x=rnd()*W,y=H*.02+rnd()*H*.9,ci=Math.floor(rnd()*C.length),r=(3+rnd()*5)*s;
+  o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*4.5).toFixed(1)}" fill="url(#dg${ci})" opacity=".8"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${ci===4?'#fff':C[ci]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*.45).toFixed(1)}" fill="#fff" opacity=".85"/>`}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice"><defs>${g}</defs>${o}</svg>`}
-$('#topDeco').innerHTML=deco(800,330,11);
+$('#topDeco').innerHTML=deco(1165,480,11);
 function flipT(){const on=$('#inner').classList.toggle('on');$('#back').setAttribute('aria-hidden',String(!on));$('#front').setAttribute('aria-hidden',String(on))}
 $('#flipB').onclick=flipT;$('#back').onclick=flipT;
 const loadImg2=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
