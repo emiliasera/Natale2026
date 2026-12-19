@@ -136,7 +136,7 @@ main{padding-block:26px 40px}
 .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;width:100%}
 .back{transform:rotateY(180deg);border-radius:18px;background:radial-gradient(120% 80% at 50% 8%,#2a56a0,var(--night) 65%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px 18px;text-align:center;cursor:pointer}
 .back h2{font-size:clamp(28px,4vw,40px);font-weight:700;text-wrap:balance}
-#giftArt{width:100%;position:relative}.topdeco{position:absolute;left:0;right:0;top:0;height:62%;pointer-events:none}.topdeco svg{width:100%!important;height:100%!important;max-width:none!important}.back svg{width:min(100%,560px);height:auto;display:block;margin:0 auto}
+#giftArt{width:100%;position:relative}.backart{position:absolute;inset:0}.backart svg{width:100%!important;height:100%!important;max-width:none!important;display:block}.topdeco{position:absolute;left:0;right:0;top:0;height:62%;pointer-events:none}.topdeco svg{width:100%!important;height:100%!important;max-width:none!important}.back svg{width:min(100%,560px);height:auto;display:block;margin:0 auto}
 .back{position:relative;overflow:hidden;justify-content:flex-end!important;align-items:stretch!important;padding:18px!important}.back .logo{display:block;align-self:flex-start;background:#fff;border-radius:12px;padding:8px 12px;width:min(46%,230px);height:auto}
 .acts .ghost svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 .acts button:disabled{opacity:.55;cursor:wait}
@@ -149,8 +149,7 @@ main{padding-block:26px 40px}
       <div id="rows"></div>
     </div></div>
     <div class="face back" id="back" aria-hidden="true" title="Gira la cartolina">
-      <div class="topdeco" id="topDeco" aria-hidden="true"></div>
-      <div id="giftArt"></div>
+      <div class="backart" id="backArt" aria-hidden="true"></div>
     </div>
   </div></div>
   <div class="acts">
@@ -372,7 +371,6 @@ const GIFT='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs>
  +'<path d="M104 252v108" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/></svg>';
 function sceneSVG(){const c=$('.scene').cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.removeAttribute('class');c.removeAttribute('role');c.removeAttribute('aria-label');
  return c.outerHTML.replace(/var\(--b\)/g,'#2c6ee0').replace(/var\(--r\)/g,'#e0393e').replace(/var\(--v\)/g,'#1e9a52').replace(/var\(--g\)/g,'#f2b400').replace(/ class="glow"/g,'').replace(/id="(beam|tree|flake|boxes)"/g,'id="$1-2"').replace(/#(beam|tree|flake)\b/g,'#$1-2')}
-$('#giftArt').innerHTML=sceneSVG();
 function deco(W,H,seed){let a=seed||7;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  const C=['#f2b400','#e0393e','#2c6ee0','#1e9a52','#fff1b8'],s=W/1165;let g='',o='';
  C.forEach((c,i)=>{g+=`<radialGradient id="dg${i}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset=".4" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`});
@@ -389,7 +387,73 @@ function deco(W,H,seed){let a=seed||7;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t
  for(let i=0;i<nl;i++){const x=rnd()*W,y=H*.02+rnd()*H*.9,ci=Math.floor(rnd()*C.length),r=(3+rnd()*5)*s;
   o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*4.5).toFixed(1)}" fill="url(#dg${ci})" opacity=".8"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${ci===4?'#fff':C[ci]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*.45).toFixed(1)}" fill="#fff" opacity=".85"/>`}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice"><defs>${g}</defs>${o}</svg>`}
-$('#topDeco').innerHTML=deco(1165,480,11);
+/* ---- Retro della cartolina: cielo, luna, stelline, lucine, albero e doni ---- */
+function backSVG(W,H,seed){
+ let a=seed||5;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const f=v=>(+v).toFixed(1),COL=['#2c6ee0','#e0393e','#1e9a52','#f2b400'],LT=['#8fb6ff','#ff8a8d','#7ee0a6','#ffd666'];
+ /* scena in coordinate 600x360, adattata alla facciata */
+ const s=Math.min(W*.98/600,H*.6/360),sx=(W-600*s)/2,sy=H-360*s,gy=sy+292*s;
+ let d='<defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a40"/><stop offset=".55" stop-color="#16316a"/><stop offset="1" stop-color="#22488a"/></linearGradient>'
+  +'<radialGradient id="bglw"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+  +'<radialGradient id="bmoon"><stop offset="0" stop-color="#fff4d6" stop-opacity=".45"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>'
+  +'<linearGradient id="bbeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+  +'<linearGradient id="bsnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e5f8"/></linearGradient>';
+ LT.forEach((c,i)=>{d+=`<radialGradient id="bl${i}"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset=".3" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`});
+ d+='</defs>';
+ let o=`<rect width="${W}" height="${H}" fill="url(#bsky)"/>`;
+ /* luna */
+ const mr=Math.min(W,H)*.06,mx=W*.82,my=Math.min(H*.12,sy*.35+mr);
+ o+=`<circle cx="${f(mx)}" cy="${f(my)}" r="${f(mr*3.2)}" fill="url(#bmoon)"/><mask id="bmm"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${f(mx+mr*.42)}" cy="${f(my-mr*.25)}" r="${f(mr*.92)}" fill="#000"/></mask><circle cx="${f(mx)}" cy="${f(my)}" r="${f(mr)}" fill="#fff3cf" mask="url(#bmm)"/>`;
+ /* distribuzione armonica: punti che non si toccano */
+ const pts=[],free=(x,y,r)=>{if(Math.hypot(x-mx,y-my)<mr*1.9+r)return false;
+   if(y>sy+205*s-r)return false;
+   if(x>sx+160*s-r&&x<sx+440*s+r&&y>sy+28*s-r)return false;
+   return pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>p[2]+r)};
+ const place=(n,rMin,rMax,gap,draw)=>{let k=0,tries=0;while(k<n&&tries<n*400){tries++;const r=rMin+rnd()*(rMax-rMin),m=r*3,x=m+rnd()*(W-2*m),y=m+rnd()*(sy+205*s-2*m);
+   if(free(x,y,r*gap)){pts.push([x,y,r*gap]);o+=draw(x,y,r);k++}}};
+ const u=Math.min(W,H)/1000,area=W*(sy+205*s)/1e6;
+ const star5=(x,y,r,c)=>{let p='';for(let k=0;k<10;k++){const rr=k%2?r*.48:r,an=Math.PI/5*k;p+=(k?'L':'M')+f(x+rr*Math.sin(an))+' '+f(y-rr*Math.cos(an))}
+   return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r*2.6)}" fill="url(#bglw)" opacity=".7"/><path d="${p}Z" fill="${c}" stroke="${c}" stroke-width="${f(r*.28)}" stroke-linejoin="round"/>`};
+ const spark=(x,y,r,c)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r*2.2)}" fill="url(#bglw)" opacity=".6"/><path d="M${f(x)} ${f(y-r)}Q${f(x+r*.16)} ${f(y-r*.16)} ${f(x+r)} ${f(y)}Q${f(x+r*.16)} ${f(y+r*.16)} ${f(x)} ${f(y+r)}Q${f(x-r*.16)} ${f(y+r*.16)} ${f(x-r)} ${f(y)}Q${f(x-r*.16)} ${f(y-r*.16)} ${f(x)} ${f(y-r)}Z" fill="${c}"/>`;
+ place(Math.round(7*area/1.3)+3,15*u,20*u,3.2,(x,y,r)=>star5(x,y,r,rnd()<.6?'#ffd95e':'#fff6d8'));
+ place(Math.round(16*area/1.3)+5,11*u,17*u,2.8,(x,y,r)=>spark(x,y,r,rnd()<.7?'#ffffff':'#fff0bf'));
+ place(Math.round(16*area/1.3)+5,5*u,7*u,4.5,(x,y,r)=>{const i=Math.floor(rnd()*4);return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r*4)}" fill="url(#bl${i})"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${LT[i]}"/><circle cx="${f(x-r*.25)}" cy="${f(y-r*.25)}" r="${f(r*.4)}" fill="#fff" opacity=".9"/>`});
+ place(Math.round(80*area/1.3)+20,1.6*u,3*u,2.5,(x,y,r)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#fff" opacity="${f(.45+rnd()*.5)}"/>`);
+ /* neve: due colline su tutta la larghezza */
+ o+=`<path d="M0 ${f(gy+8*s)}C${f(W*.25)} ${f(gy-14*s)} ${f(W*.45)} ${f(gy+6*s)} ${f(W*.6)} ${f(gy-4*s)}S${f(W*.9)} ${f(gy-12*s)} ${W} ${f(gy-2*s)}V${H}H0Z" fill="#cfdcf3"/>`;
+ o+=`<path d="M0 ${f(gy+18*s)}C${f(W*.2)} ${f(gy+4*s)} ${f(W*.4)} ${f(gy+16*s)} ${f(W*.55)} ${f(gy+10*s)}S${f(W*.85)} ${f(gy+2*s)} ${W} ${f(gy+14*s)}V${H}H0Z" fill="url(#bsnow)"/>`;
+ /* scena */
+ let g='';
+ /* doni aperti con fascio di luce */
+ const box=(cx,w,h,c,lt)=>{const x0=cx-w/2,y0=292-h,lw=w+8;
+  return `<g data-beam="1"><path d="M${cx-w*.36} ${y0+2}L${cx-w*.75} ${y0-150}H${cx+w*.75}L${cx+w*.36} ${y0+2}Z" fill="url(#bbeam)" opacity=".42"/>`
+  +[[-.35,-.72,.28],[.25,-.48,.22],[-.05,-1.05,.24]].map(([dx,dy,r])=>{const x=cx+dx*w,y=y0+dy*110,rr=r*14;return `<path d="M${f(x)} ${f(y-rr)}Q${f(x+rr*.18)} ${f(y-rr*.18)} ${f(x+rr)} ${f(y)}Q${f(x+rr*.18)} ${f(y+rr*.18)} ${f(x)} ${f(y+rr)}Q${f(x-rr*.18)} ${f(y+rr*.18)} ${f(x-rr)} ${f(y)}Q${f(x-rr*.18)} ${f(y-rr*.18)} ${f(x)} ${f(y-rr)}Z" fill="${lt}"/>`}).join('')+'</g>'
+  +`<ellipse cx="${cx}" cy="295" rx="${w*.62}" ry="6" fill="#0b1a40" opacity=".2"/>`
+  +`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="4" fill="${c}"/><rect x="${cx+w*.15}" y="${y0}" width="${w*.35}" height="${h}" rx="4" fill="#000" opacity=".14"/>`
+  +`<rect x="${x0}" y="${y0}" width="${w}" height="5" fill="#0b1a40" opacity=".55"/><rect x="${cx-5}" y="${y0}" width="10" height="${h}" fill="#fff" opacity=".85"/>`
+  +`<g transform="rotate(-16 ${x0-4} ${y0})"><rect x="${x0-4}" y="${y0-12}" width="${lw}" height="12" rx="3" fill="${c}"/><rect x="${x0-4}" y="${y0-3}" width="${lw}" height="3" fill="#000" opacity=".18"/><rect x="${cx-5}" y="${y0-12}" width="10" height="12" fill="#fff" opacity=".85"/>`
+  +`<path d="M${cx} ${y0-12}c-10-12-24-10-20-2 3 6 14 5 20 2Zm0 0c10-12 24-10 20-2-3 6-14 5-20 2Z" fill="#fff" opacity=".9"/></g>`};
+ /* albero a tre piani */
+ const tier=(top,base,w)=>{const L=300-w/2,R=300+w/2;
+  return `<path d="M${L} ${base}Q300 ${base+12} ${R} ${base}L300 ${top}Z" fill="#1b7f45" stroke="#1b7f45" stroke-width="8" stroke-linejoin="round"/>`
+  +`<path d="M${L} ${base}Q${300-w/4} ${base+9} 300 ${base+12}L300 ${top}Z" fill="#2fae66" stroke="#2fae66" stroke-width="8" stroke-linejoin="round"/>`};
+ g+=`<ellipse cx="300" cy="296" rx="120" ry="9" fill="#0b1a40" opacity=".18"/><rect x="288" y="262" width="24" height="34" rx="3" fill="#7a4b2a"/><rect x="300" y="262" width="12" height="34" rx="2" fill="#5e391f"/>`;
+ g+=tier(158,268,236)+tier(108,206,178)+tier(62,150,122);
+ /* filo di lucine sull'albero */
+ const garl=(y1,x1,x2,y2,cy,n)=>{let r=`<path d="M${x1} ${y1}Q300 ${cy} ${x2} ${y2}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`;
+  for(let k=1;k<=n;k++){const t=k/(n+1),x=(1-t)*(1-t)*x1+2*(1-t)*t*300+t*t*x2,y=(1-t)*(1-t)*y1+2*(1-t)*t*cy+t*t*y2,i=(k+n)%4;
+   r+=`<circle cx="${f(x)}" cy="${f(y+2)}" r="9" fill="url(#bl${i})"/><circle cx="${f(x)}" cy="${f(y+2)}" r="3.4" fill="${LT[i]}"/>`}return r};
+ g+=garl(120,262,338,128,142,5)+garl(176,236,364,186,206,7)+garl(232,212,388,240,266,9);
+ /* palline */
+ [[276,96,0],[322,140,3],[262,190,1],[338,176,2],[300,226,3],[240,250,0],[358,252,1]].forEach(([x,y,i])=>{g+=`<circle cx="${x}" cy="${y}" r="6.5" fill="${COL[i]}"/><circle cx="${x-2}" cy="${y-2}" r="2" fill="#fff" opacity=".8"/>`});
+ /* fiocco di neve in cima */
+ let fl='';for(let k=0;k<6;k++){const an=k*60;fl+=`<g transform="rotate(${an} 300 48)"><path d="M300 48V28M300 36l-6-6M300 36l6-6" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>`}
+ g+=`<circle cx="300" cy="48" r="34" fill="url(#bglw)"/>`+fl+`<circle cx="300" cy="48" r="4" fill="#fff"/>`;
+ const bx=box(92,72,52,COL[0],LT[0])+box(188,60,44,COL[1],LT[1])+box(412,60,44,COL[2],LT[2])+box(508,72,52,COL[3],LT[3]);
+ const beams=(bx.match(/<g data-beam="1">.*?<\/g>/g)||[]).join('');g=beams+g+bx.replace(/<g data-beam="1">.*?<\/g>/g,'');
+ o+=`<g transform="translate(${f(sx)} ${f(sy)}) scale(${s.toFixed(4)})">${g}</g>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">${d}${o}</svg>`}
+$('#backArt').innerHTML=backSVG(1200,760,5);
 function flipT(){const on=$('#inner').classList.toggle('on');$('#back').setAttribute('aria-hidden',String(!on));$('#front').setAttribute('aria-hidden',String(on))}
 $('#flipB').onclick=flipT;$('#back').onclick=flipT;
 const loadImg2=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
@@ -424,10 +488,7 @@ async function makeCard(eco){try{await Promise.all(['600 80px Fredoka','700 80px
  x.strokeStyle='#1b2440';x.lineWidth=4;x.beginPath();x.moveTo(P,FH-P-14);x.lineTo(P+620,FH-P-14);x.stroke();
  /* retro: il pacco regalo (a contorno, da colorare, nella versione economica) */
  const ox=FW,cx=ox+FW/2;
- if(!eco){const g=x.createRadialGradient(cx,FH*.12,40,cx,FH*.4,FH*.95);g.addColorStop(0,'#2a56a0');g.addColorStop(1,'#13284f');x.fillStyle=g;x.fillRect(ox,0,FW,FH);
-  x.fillStyle='#fff';for(let i=0;i<30;i++){x.globalAlpha=.25+(i%5)*.08;x.beginPath();x.arc(ox+(i*397+53)%FW,(i*631+29)%FH,3+(i%4)*1.5,0,Math.PI*2);x.fill()}x.globalAlpha=1}
- if(!eco)x.drawImage(await loadImg(deco(FW,1000,7)),ox,0,FW,1000);
- const sc=await loadImg(sceneSVG()),sw=1120,sh=sw*250/560;x.drawImage(sc,ox+(FW-sw)/2,FH-sh-70,sw,sh);
+ x.drawImage(await loadImg(backSVG(FW,FH,5)),ox,0,FW,FH);
  /* linea di piegatura */
  x.strokeStyle='#9aa6bf';x.lineWidth=3;x.setLineDash([18,14]);x.beginPath();x.moveTo(FW,0);x.lineTo(FW,FH);x.stroke();x.setLineDash([]);
  return cv}
