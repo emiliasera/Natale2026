@@ -347,7 +347,7 @@ function drawMath(){const ns=CAT.map(c=>byC(c.k).length),miss=CAT.filter((c,i)=>
  $('#eq').innerHTML=CAT.map((c,i)=>`<span class="k${c.k==='g'?' yel':''}${lock[c.k]?' off':''}" style="--c:${c.col}">${lock[c.k]?1:ns[i]}</span>`).join('<span>×</span>')+`<span>=</span><span class="tot">${fmt(tot)}</span>`;
  if(miss.length){$('#eqp').textContent='Manca ancora un dono '+miss.map(c=>c.line).join(', ')+'.';return}
  const all=ns.reduce((a,b)=>a*b,1);let idx=0;CAT.forEach((c,i)=>{const p=pick[c.k];idx=idx*ns[i]+(p?Math.max(0,byC(c.k).indexOf(p)):0)});
- $('#eqp').textContent='Letterina natalizia "combinatoria" e collaborativa, creata con i bambini e le bambine della primaria, nel laboratorio di ScuolaFuturaMIM\u00a02026: questa è la versione n. '+fmt(idx+1)+' su '+fmt(all)+' letterine possibili!'}
+ $('#eqp').textContent='Letterina natalizia "combinatoria" e collaborativa: questa è la versione n. '+fmt(idx+1)+' su '+fmt(all)+' letterine possibili!'}
 function rnd(k){const a=byC(k);return a.length?a[Math.floor(Math.random()*a.length)]:null}
 function valid(){CAT.forEach(c=>{if(pick[c.k]&&!state.items.includes(pick[c.k]))pick[c.k]=null})}
 let spinning=false;
